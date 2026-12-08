@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 300000
+      max-lifetime: 900000
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    generate-ddl: true
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: 86400000
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:https://fotoya.com,https://www.fotoya.com}
+
+cloudinary:
+  url: ${CLOUDINARY_URL:}
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+
+mercadopago:
+  access-token: ${MP_ACCESS_TOKEN}
+  webhook:
+    secret: ${MP_WEBHOOK_SECRET:}
+  back-urls:
+    success: ${MP_SUCCESS_URL}
+    pending: ${MP_PENDING_URL}
+    failure: ${MP_FAILURE_URL}
+  webhook-url: ${MP_WEBHOOK_URL}
+  currency-id: ${MP_CURRENCY_ID:ARS}
+
+fotoya:
+  security:
+    admin-secret: ${FOTOYA_ADMIN_SECRET}

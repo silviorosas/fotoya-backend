@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: fotoya-backend
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  jpa:
+    open-in-view: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+
+fotoya:
+  watermark:
+    text: FotoYa
+    font-size: 300
+    opacity: 55

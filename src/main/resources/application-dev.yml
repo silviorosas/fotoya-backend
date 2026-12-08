@@ -1,0 +1,50 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/fotoya_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Argentina/Buenos_Aires&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 300000
+      max-lifetime: 900000
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    generate-ddl: true
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+jwt:
+  secret: ${JWT_SECRET:FotoYaSecretKeyForProductionMustBeAtLeast256BitsLongSecureKey2026!}
+  expiration-ms: 86400000
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost:3000}
+
+cloudinary:
+  url: ${CLOUDINARY_URL:}
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:uu25fotoya}
+  api-key: ${CLOUDINARY_API_KEY:233896412398273}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+
+mercadopago:
+  access-token: ${MP_ACCESS_TOKEN:}
+  webhook:
+    secret: ${MP_WEBHOOK_SECRET:}
+  back-urls:
+    success: ${MP_SUCCESS_URL:http://localhost:3000/pago/exitoso}
+    pending: ${MP_PENDING_URL:http://localhost:3000/pago/pendiente}
+    failure: ${MP_FAILURE_URL:http://localhost:3000/pago/fallido}
+  webhook-url: ${MP_WEBHOOK_URL:http://localhost:8080/api/v1/payments/webhook}
+  currency-id: ${MP_CURRENCY_ID:ARS}
+
+fotoya:
+  security:
+    admin-secret: ${FOTOYA_ADMIN_SECRET:fotoya-admin-dev-secret-2026}
