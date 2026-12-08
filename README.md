@@ -274,4 +274,4 @@ java -jar target/fotoya-backend-0.0.1-SNAPSHOT.jar
 - **Comprobante en Mercado Pago:** Los ítems se envían formateados como `"[Título] : [Fotógrafo] (Álbum: [Álbum])"` con descriptor `"FOTOYA"`.
 - **Entorno local vs. Producción:** En `localhost`, Mercado Pago no admite `auto_return` ni alcanza URLs locales para webhooks; ambas opciones se habilitan automáticamente al configurar URLs públicas HTTPS.
 
-## PRUEBA DE CI GITHUB
+## PRUEBA DE CI GITHUB 2
